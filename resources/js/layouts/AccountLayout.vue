@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { KeyRound, Sparkles, UserRound } from 'lucide-vue-next';
+import { KeyRound, UserRound } from 'lucide-vue-next';
 import TravelLayout from '@/layouts/TravelLayout.vue';
 
 /** Account settings inside the app's own layout, with tabs for profile and password. */
 // wide: pages laid out in columns on desktop (Profile) get more room.
-defineProps<{ active: 'profile' | 'password' | 'premium'; wide?: boolean }>();
+defineProps<{ active: 'profile' | 'password'; wide?: boolean }>();
 const tabs = [
     { key: 'profile', label: 'Profile', href: '/settings/profile', icon: UserRound },
     { key: 'password', label: 'Password', href: '/settings/password', icon: KeyRound },
-    { key: 'premium', label: 'Premium', href: '/settings/premium', icon: Sparkles },
 ] as const;
 </script>
 
